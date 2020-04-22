@@ -1,11 +1,19 @@
 # Schema.org průvodce
 
+
 ## Třída SchemaGenerator
-Třída "SchemaGenerator" se stará o plnění dat a následně k renderovaní dat do stránky
+Třída "SchemaGenerator" se stará o plnění dat a následně k renderovaní dat do stránky do script tagu.
+```
+<script type="application/ld+json">
+[
+	...Data
+]
+</script>
+```
 
 
 ## Vykreslení dat
-V souboru _footer.php_ před tím než končí tag `</body>` za funkcí `wp_footer();` zavolat metodu  `SchemaGenerator::render()`. Než se kód dostane k této metodě, tak do té doby třída **SchemaGenerator** sbírá data a poté je překonvertuje a vykreslí.
+V souboru _footer.php_ před tím než končí tag `</body>` a za funkcí `wp_footer();` zavolat metodu  `SchemaGenerator::render()`. Než se kód dostane k této metodě, tak do té doby třída **SchemaGenerator** sbírá data a a při volání metody `SchemaGenerator::render()` vykreslí sesbíraná data.
 
 ```
 <?php
@@ -19,23 +27,12 @@ SchemaGenerator::render();
 
 
 ## Společný základ 
-Každá stránka má informace o webu. Stačí mít v souboru _header.php_ zavolanou metodu `SchemaGenerator::addSite()`
+Každá stránka má informace o webu. Stačí mít v souboru _header.php_ volání metody
 
 ```
-{
-	"@context": "http://schema.org",
-	"@type": "WebSite",
-	"name": "nazevmojistranky",
-	"url": "http://mojeurlwebu",
-	"description": "Popis webu"
-}
+SchemaGenerator::addSite();
 ```
-### Atributy
-
-* **name** -        get_bloginfo("name")
-* **description** - get_bloginfo("description")
-* **url** -         get_home_url()
-
+více o metodě [addSite()](#addSite())
 
 ## Úvodní stránka
 Použít metodu `SchemaGenerator::addOrganization()` před Footerem
@@ -45,10 +42,15 @@ SchemaGenerator::addOrganization();
 get_template_part(COMPONENTS_PATH . "Footer/Footer");
 ```
 
-## Blog/Archív článků
+## Blog/Archiv článků
 Přidat za Header metodu: `SchemaGenerator::addArchive(Post::KEY)`
 
-Články je potřeba přidat do ItemList. Do modelu Postu, přidat metodu:
+Použít z `PostModel` metodu `addItemToSchema()` při výpisu v archívech (blog, kategorie, tagy)
+
+
+> ❗ Podobné články sem nepatří. Př. Detail článků mývá pod obsahem podobné články. Tyto články se do Items nepřidávájí.
+
+
 ```
 public function addItemToSchema()
 {
@@ -60,7 +62,7 @@ public function addItemToSchema()
 }
 ```
 
-Poté už jen metodu zavolat, aby se přidala do SchemaGenetator::$items
+Použít metodu v šabloně Postu
 
 ```
 $Post = PostFactory::create();
@@ -68,6 +70,12 @@ $Post->addItemToSchema();
 ```
 
 ## Detail článků
+Použít metodu v `PostModel->addPostDetailToSchema()` a poté na detailu zavolat:
+
+```
+$Post = PostFactory::create();
+$Post->addPostDetailToSchema();
+```
 
 ## Stránka s kontakty
 Použít metodu `SchemaGenerator::addOrganization()` před Footerem.
@@ -112,7 +120,7 @@ Data se plní z Nastavení šablony z fieldsetu **Kontaktní údaje pro vyhledá
 ![Nastaveni sablony](https://i.imgur.com/PyWMzq9.png)
 
 **Na stránkách:**
-* [Úvodní stránka](#úvodní-stránka)
+* [Úvodní stránka](#Úvodní-stránka)
 * [Stránka s kontakty](#stránka-s-kontakty)
 
 ```
@@ -143,6 +151,25 @@ Data se plní z Nastavení šablony z fieldsetu **Kontaktní údaje pro vyhledá
 	}
 }
 ```
+
+## addSite()
+
+```
+{
+	"@context": "http://schema.org",
+	"@type": "WebSite",
+	"name": "nazevmojistranky",
+	"url": "http://mojeurlwebu",
+	"description": "Popis webu"
+}
+```
+### Atributy
+
+* **name** -        get_bloginfo("name")
+* **description** - get_bloginfo("description")
+* **url** -         get_home_url()
+
+
 
 
 
