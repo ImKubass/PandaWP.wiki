@@ -113,6 +113,62 @@ $Employee = EmployeeFactory::create();
 $Employee->tryAddPersonJsonLdData();
 ```
 
+## Detail produktu
+
+V případě pokud má stránka produkty. Např Rolig.cz
+
+připravit v SchemaGenerator metodu `addProduct(ProductModel $Product)` a doupravit si použité metody, které vyplňují data ⬇️
+
+```
+    public static function addProduct(ProductModel $Product)
+    {
+        $ProductThumbnail = Util::getImageSrc($this->getThumbnailId(), KT_WP_IMAGE_SIZE_THUBNAIL)
+        $url = $ProductModel->getPermalink();
+        $Theme = PageThemeFactory::create();
+
+        if ($Theme->isContactLogoId()) {
+            $logoImage = $Theme->getContactLogoSrc();
+        } else {
+            $logoImage = Util::imageGetUrlFromTheme("favicon/android-chrome-192x192.png");
+        }
+        $Pageurl = get_home_url();
+
+        self::addCustom([
+            "@context" => "http://schema.org",
+            "@type" => "Product",
+            "image" => $ProductThumbnail,
+            "url" => $url,
+            "name" => $Product->getTitle(),
+            "brand" => [
+                "@type" => "Organization",
+                "logo" => $logoImage,
+                "name" => $Theme->getContactCompanyName(),
+                "description" => $Theme->getContactDescription(),
+                "email" => $Theme->getContactEmail(),
+                "url" => $Pageurl,
+                "telephone" => $Theme->getContactPhoneClean(),
+                "taxID" => $Theme->getContactDic(),
+                "sameAs" =>  $Theme->getSocialsSameAsData(),
+            ],
+            "offers" => [
+                "@type" => "Offer",
+                "priceCurrency" => "CZK",
+                "price" => $ProductModel->getPriceBasicPrice(),
+                "seller" => [
+                    "@type" => "Organization",
+                    "name" => $Theme->getContactCompanyName(),
+                ]
+            ]
+        ]);
+    }
+```
+
+Pak na detailu produktu použít:
+```
+$Product = ProductFactory::create();
+SchemaGenerator::addProduct($Product);
+```
+
 
 ## addOrganization()
 Data se plní z Nastavení šablony z fieldsetu **Kontaktní údaje pro vyhledávače**
@@ -168,11 +224,4 @@ Data se plní z Nastavení šablony z fieldsetu **Kontaktní údaje pro vyhledá
 * **name** -        get_bloginfo("name")
 * **description** - get_bloginfo("description")
 * **url** -         get_home_url()
-
-
-
-
-
-
-
 
