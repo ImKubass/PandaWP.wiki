@@ -54,3 +54,31 @@ Následné vykreslení je už pouze vy echovat v dané místo v HTML funkci `ren
     <?= $Employee->renderThumbnail(); ?>
 </div>
 ```
+
+Výsledek:
+```
+<div class="employee-img">
+    <picture>
+        <source
+            srcset=""
+            data-srcset="uploads/fly-images/15/fezbot2000-MA7VYLQ_9ao-unsplash-scaled-1920x0-c.jpg"
+            media="(min-width: 600px)"
+        />
+        <img
+            src=""
+            data-src="uploads/fly-images/15/fezbot2000-MA7VYLQ_9ao-unsplash-scaled-150x150-c.jpg"
+            srcset=""
+            data-srcset="
+                         uploads/fly-images/15/fezbot2000-MA7VYLQ_9ao-unsplash-scaled-150x150-c.jpg 1x,
+                         uploads/fly-images/15/fezbot2000-MA7VYLQ_9ao-unsplash-scaled-300x300-c.jpg 2x
+                         "
+            draggable="false"
+            aria-hidden="true"
+            alt="fezbot2000-MA7VYLQ_9ao-unsplash"
+        />
+        <noscript>
+          <img src="uploads/fly-images/15/fezbot2000-MA7VYLQ_9ao-unsplash-scaled-150x150-c.jpg" alt="fezbot2000-MA7VYLQ_9ao-unsplash" />
+        </noscript>
+    </picture>
+</div>
+```
