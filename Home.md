@@ -1,1 +1,2 @@
-Welcome to the PandaWP wiki!
+PandaWP je Wordpress framework, jehož cílem je otrhnout se od struktury a workflow nativního wordpressu. Základním pilířem je **komponentární** struktura.
+Framework PandaWP má zavislost (dočastně) na [WPframework](http://www.wpframework.cz/), který poskytuje sadu komponent na vytváření formulářů, metaboxů a sadu základních presentérů a modulů.
