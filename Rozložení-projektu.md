@@ -1,5 +1,3 @@
-## Rozložení projektu
-
 	panda/
 	|--Admin/
 	|--Components/
