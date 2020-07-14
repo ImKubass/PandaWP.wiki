@@ -26,7 +26,7 @@ Soubory s obecnými modely
 ### Presenters
 Soubory s obecnými presentery
 ### Init.php
-Inicializační soubor. Řeší includování souborů. Časem je se potřeba tohoto zbavit.
+Inicializační soubor. Řeší includování souborů.
 ### ProjectConstants.php
 Konstanty projektu. Názvy slugů,klíču PostTypů nebo rozměry obrázků.
 ### ThemeSetup.php
